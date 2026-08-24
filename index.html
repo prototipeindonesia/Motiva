@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Motiva - Premium Self-Awareness & Confidence Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #051c14;
+      overflow: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .app-viewport {
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Keyframe Animations */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 15px rgba(52, 211, 153, 0.4)); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-glow {
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.35s ease-out forwards;
+    }
+
+    .bg-forest-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center">
+
+  <!-- Main Mobile App Frame -->
+  <div class="w-full max-w-md bg-emerald-950/20 app-viewport md:h-[860px] md:max-h-[92vh] md:rounded-[40px] md:shadow-2xl md:border md:border-emerald-800/40 flex flex-col relative overflow-hidden">
+
+    <!-- 1. TOP HEADER -->
+    <header id="top-header" class="bg-[#0a271c]/90 backdrop-blur-md px-5 py-3.5 border-b border-emerald-900/50 flex items-center justify-between shrink-0 z-30">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-emerald-400 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-emerald-900/50 animate-glow">
+          M
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight text-white leading-none">Mo<span class="text-emerald-400">tiva</span></h1>
+          <p class="text-[10px] text-emerald-300/80 font-semibold mt-0.5">Forest Self-Awareness</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleModal('modal-breathing')" class="p-2 rounded-xl text-emerald-300 hover:bg-emerald-900/40 transition relative">
+          <i data-lucide="leaf" class="w-5 h-5"></i>
+        </button>
+        <div id="header-avatar" onclick="switchTab('tab-profil')" class="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-700 to-teal-500 text-white font-bold text-xs flex items-center justify-center cursor-pointer border border-emerald-400/40 shadow-sm">
+          U
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SCROLLABLE CONTENT BODY -->
+    <main class="flex-1 overflow-y-auto no-scrollbar relative p-4 space-y-4 bg-gradient-to-b from-[#0a271c] via-[#081e15] to-[#051610]">
+
+      <!-- VIEW 0: LOGIN SCREEN -->
+      <section id="view-login" class="min-h-full flex flex-col justify-center py-6 px-2 space-y-6 animate-fade-in">
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 bg-gradient-to-tr from-emerald-600 to-teal-400 rounded-3xl flex items-center justify-center text-white mx-auto shadow-xl shadow-emerald-950/80 animate-glow">
+            <i data-lucide="trees" class="w-8 h-8"></i>
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">Selamat Datang di Motiva</h2>
+          <p class="text-xs text-emerald-200/80 leading-relaxed max-w-xs mx-auto">Tumbuhkan percaya diri sekuat pohon rindang, kelola keraguan diri, dan capai kesadaran mental alami.</p>
+        </div>
+
+        <form onsubmit="handleAuth(event)" class="bg-forest-card p-5 rounded-3xl border border-emerald-100 shadow-xl space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-emerald-950 mb-1.5">Nama Lengkap / Panggilan</label>
+            <input type="text" id="input-name" required placeholder="Contoh: Raka" class="w-full px-4 py-3 rounded-2xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600 bg-emerald-50/40 text-emerald-950 font-medium">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-emerald-950 mb-1.5">Email</label>
+            <input type="email" id="input-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600 bg-emerald-50/40 text-emerald-950 font-medium">
+          </div>
+          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-600 hover:from-emerald-700 hover:to-teal-500 text-white font-bold rounded-2xl text-xs shadow-lg shadow-emerald-900/50 transition duration-300 flex items-center justify-center space-x-2">
+            <span>Masuk ke Hutan Kesadaran</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-view hidden space-y-4 animate-fade-in">
+        <!-- Hero Banner Hijau Tua Botanikal -->
+        <div class="bg-gradient-to-br from-emerald-900 via-emerald-950 to-[#04120c] text-white p-5 rounded-3xl shadow-xl relative overflow-hidden border border-emerald-700/40">
+          <div class="absolute -right-6 -bottom-6 text-emerald-800/20">
+            <i data-lucide="sprout" class="w-36 h-36"></i>
+          </div>
+          <div class="relative z-10 space-y-2">
+            <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md text-[10px] font-semibold text-emerald-300 border border-emerald-400/30">
+              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-400"></i>
+              <span>Forest Mindset Evolution</span>
+            </div>
+            <h3 class="text-lg font-bold leading-tight">Halo, <span id="home-name">User</span>! 🍃</h3>
+            <p class="text-xs text-emerald-200/90 leading-relaxed">Percaya diri tumbuh dari akar kesadaran diri. Uji tingkat Self-Esteem kamu lewat 12 pertanyaan mendalam!</p>
+            <button onclick="startFullQuiz()" class="mt-2 inline-flex items-center space-x-2 bg-gradient-to-r from-emerald-500 to-teal-400 text-emerald-950 hover:from-emerald-400 hover:to-teal-300 text-xs font-black px-4 py-2.5 rounded-2xl transition shadow-lg shadow-emerald-500/20">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+              <span>Uji 12 Kuis Percaya Diri</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mood & Energy Meter -->
+        <div class="bg-forest-card p-4 rounded-3xl border border-emerald-100 shadow-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-xs text-emerald-950 flex items-center space-x-2">
+              <i data-lucide="gauge" class="w-4 h-4 text-emerald-700"></i>
+              <span>Tingkat Energi Mental Hari Ini</span>
+            </h4>
+            <span id="energy-val" class="text-xs font-black text-emerald-700">75%</span>
+          </div>
+          <input type="range" min="10" max="100" value="75" oninput="document.getElementById('energy-val').innerText = this.value + '%'" class="w-full accent-emerald-700 bg-emerald-100 rounded-lg cursor-pointer">
+        </div>
+
+        <!-- Dynamic Affirmation Box -->
+        <div class="bg-forest-card p-5 rounded-3xl border border-emerald-100 shadow-sm space-y-3">
+          <div class="flex justify-between items-center border-b border-emerald-100/80 pb-2">
+            <h4 class="font-bold text-xs text-emerald-950 flex items-center space-x-2">
+              <i data-lucide="quote" class="w-4 h-4 text-emerald-700"></i>
+              <span>Afirmasi Akar Diri</span>
+            </h4>
+            <button onclick="generateAffirmation()" class="text-[10px] font-bold text-emerald-700 hover:underline flex items-center space-x-1">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>Acak</span>
+            </button>
+          </div>
+          <p id="affirmation-text" class="text-xs font-semibold text-emerald-900 italic bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/60 text-center leading-relaxed">
+            "Akar kekuatanmu ada pada penerimaan diri. Kamu tumbuh lebih kuat setiap hari."
+          </p>
+        </div>
+
+        <!-- Small Wins Journal Log -->
+        <div class="bg-forest-card p-4 rounded-3xl border border-emerald-100 shadow-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-xs text-emerald-950 flex items-center space-x-2">
+              <i data-lucide="tree-pine" class="w-4 h-4 text-emerald-700"></i>
+              <span>Jurnal Keberhasilan Kecil</span>
+            </h4>
+            <span class="text-[10px] text-emerald-700/70 font-bold" id="log-count">0 Catatan</span>
+          </div>
+          <div class="flex space-x-2">
+            <input type="text" id="log-input" placeholder="Tuliskan 1 hal positif tentang dirimu hari ini..." class="flex-1 px-3 py-2 bg-emerald-50/40 border border-emerald-200 rounded-xl text-xs focus:outline-none focus:border-emerald-600 text-emerald-950 font-medium">
+            <button onclick="addMentalLog()" class="px-3.5 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition">Simpan</button>
+          </div>
+          <div id="log-list" class="space-y-2 max-h-32 overflow-y-auto no-scrollbar">
+            <!-- Logs populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Dashboard Stats Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-emerald-900/60 border border-emerald-700/50 p-4 rounded-3xl space-y-1 backdrop-blur-md">
+            <div class="w-8 h-8 rounded-2xl bg-emerald-500 text-emerald-950 flex items-center justify-center mb-2 shadow-sm font-black">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <p class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Skor Self-Esteem</p>
+            <p class="text-lg font-extrabold text-white" id="stat-score">Belum Dites</p>
+          </div>
+          <div class="bg-teal-900/60 border border-teal-700/50 p-4 rounded-3xl space-y-1 backdrop-blur-md">
+            <div class="w-8 h-8 rounded-2xl bg-teal-400 text-teal-950 flex items-center justify-center mb-2 shadow-sm font-black">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+            </div>
+            <p class="text-[10px] font-bold text-teal-300 uppercase tracking-wider">Tingkat Ketangguhan</p>
+            <p class="text-xs font-extrabold text-white mt-1" id="stat-level">Perlu Asesmen</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MOTIVASI (ARTIKEL BERGAMBAR & MODUL) -->
+      <section id="tab-motivasi" class="tab-view hidden space-y-4 animate-fade-in">
+        <div>
+          <h3 class="font-bold text-base text-white">Modul & Artikel Motivasi</h3>
+          <p class="text-xs text-emerald-200/80">Panduan visual & bacaan mendalam untuk percaya diri.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 absolute left-4 top-3.5 text-emerald-400"></i>
+          <input type="text" id="article-search" oninput="renderArticles()" placeholder="Cari artikel motivasi (misal: Impostor)..." class="w-full pl-11 pr-4 py-3 rounded-2xl border border-emerald-800 text-xs focus:outline-none focus:border-emerald-500 bg-[#0a271c] text-white">
+        </div>
+
+        <!-- Article List with Images -->
+        <div id="articles-list" class="space-y-4">
+          <!-- Dynamically Populated Articles -->
+        </div>
+      </section>
+
+      <!-- VIEW 3: NOTIFIKASI -->
+      <section id="tab-notifikasi" class="tab-view hidden space-y-4 animate-fade-in">
+        <div>
+          <h3 class="font-bold text-base text-white">Pusat Notifikasi & Pengingat</h3>
+          <p class="text-xs text-emerald-200/80">Pesan kesadaran diri dan jadwal latihan harianmu.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="bg-forest-card p-4 rounded-3xl border border-emerald-100 flex items-start space-x-3 shadow-sm">
+            <div class="w-8 h-8 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="bell-ring" class="w-4 h-4"></i>
+            </div>
+            <div class="space-y-0.5">
+              <h4 class="font-bold text-xs text-emerald-950">Pengingat Afirmasi Pagi</h4>
+              <p class="text-[11px] text-emerald-900/80 leading-relaxed">Jangan lupa mengucapkan hal baik pada dirimu sendiri sebelum memulai aktivitas!</p>
+              <span class="text-[9px] text-emerald-700/60 font-semibold block pt-1">Hari ini, 07:00 WITA</span>
+            </div>
+          </div>
+
+          <div class="bg-forest-card p-4 rounded-3xl border border-emerald-100 flex items-start space-x-3 shadow-sm">
+            <div class="w-8 h-8 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="leaf" class="w-4 h-4"></i>
+            </div>
+            <div class="space-y-0.5">
+              <h4 class="font-bold text-xs text-emerald-950">Latihan Pernapasan Akar</h4>
+              <p class="text-[11px] text-emerald-900/80 leading-relaxed">Luangkan waktu 2 menit untuk menenangkan pikiran dari kelelahan mental.</p>
+              <span class="text-[9px] text-emerald-700/60 font-semibold block pt-1">Kemarin, 20:30 WITA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROFIL PENGGUNA -->
+      <section id="tab-profil" class="tab-view hidden space-y-4 animate-fade-in">
+        <div class="bg-forest-card p-5 rounded-3xl border border-emerald-100 shadow-sm text-center space-y-3">
+          <div class="w-20 h-20 bg-gradient-to-tr from-emerald-700 via-teal-600 to-emerald-500 text-white font-black text-2xl rounded-full flex items-center justify-center mx-auto shadow-lg border-2 border-emerald-200" id="profile-avatar-lg">
+            U
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-emerald-950" id="profile-name">User Motiva</h3>
+            <p class="text-xs text-emerald-800/70 font-medium" id="profile-email">user@motiva.id</p>
+          </div>
+          <div class="inline-flex items-center space-x-1 px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-[11px] font-bold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Verified Forest Guardian</span>
+          </div>
+        </div>
+
+        <div class="bg-forest-card p-4 rounded-3xl border border-emerald-100 space-y-3">
+          <h4 class="font-bold text-xs text-emerald-950 px-1">Ringkasan Perkembangan Diri</h4>
+          <div class="space-y-2 text-xs text-emerald-900">
+            <div class="flex justify-between items-center p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <span>Status Kuis 12 Pertanyaan</span>
+              <span id="profile-quiz-status" class="font-bold text-emerald-800">Belum Dikirim</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <span>Total Jurnal Keberhasilan</span>
+              <span id="profile-log-count" class="font-bold text-emerald-800">0 Entri</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="handleLogout()" class="w-full py-3.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-2xl border border-rose-200 transition">
+          Keluar dari Akun
+        </button>
+      </section>
+
+    </main>
+
+    <!-- 3. BOTTOM NAVIGATION BAR (Dashboard, Motivasi, Notifikasi, Profil) -->
+    <nav id="bottom-nav" class="bg-[#0a271c]/95 backdrop-blur-md border-t border-emerald-900/60 px-5 py-2.5 shrink-0 z-30">
+      <div class="flex justify-between items-center">
+        <button onclick="switchTab('tab-dashboard')" id="nav-tab-dashboard" class="nav-btn text-emerald-400 flex flex-col items-center space-y-1">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Dashboard</span>
+        </button>
+        <button onclick="switchTab('tab-motivasi')" id="nav-tab-motivasi" class="nav-btn text-emerald-600/70 hover:text-emerald-400 flex flex-col items-center space-y-1">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Motivasi</span>
+        </button>
+        <button onclick="switchTab('tab-notifikasi')" id="nav-tab-notifikasi" class="nav-btn text-emerald-600/70 hover:text-emerald-400 flex flex-col items-center space-y-1">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Notifikasi</span>
+        </button>
+        <button onclick="switchTab('tab-profil')" id="nav-tab-profil" class="nav-btn text-emerald-600/70 hover:text-emerald-400 flex flex-col items-center space-y-1">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Profil</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODAL 1: 12 QUESTION QUIZ -->
+    <div id="modal-quiz" class="hidden absolute inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
+      <div class="bg-forest-card w-full max-w-sm rounded-3xl p-5 shadow-2xl flex flex-col max-h-[90vh]">
+        <div class="flex justify-between items-center border-b border-emerald-100 pb-3 mb-3">
+          <div>
+            <h4 class="font-bold text-xs text-emerald-950">Asesmen Kepercayaan Diri</h4>
+            <p class="text-[10px] text-emerald-700/70 font-medium" id="quiz-progress-text">Pertanyaan 1 dari 12</p>
+          </div>
+          <button onclick="toggleModal('modal-quiz')" class="text-emerald-800 hover:text-emerald-950">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div id="quiz-content-area" class="flex-1 overflow-y-auto no-scrollbar space-y-4">
+          <p id="quiz-question-text" class="text-xs font-semibold text-emerald-950 leading-relaxed"></p>
+          <div id="quiz-options-container" class="space-y-2">
+            <!-- Options loaded dynamically -->
+          </div>
+        </div>
+
+        <div id="quiz-result-area" class="hidden space-y-4 text-center py-4">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto border border-emerald-300 shadow-sm">
+            <i data-lucide="award" class="w-8 h-8"></i>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-base text-emerald-950" id="result-title">Hasil Asesmen</h4>
+            <p class="text-xs text-emerald-900/80 mt-1" id="result-desc"></p>
+          </div>
+          <div class="p-3.5 bg-emerald-50/80 rounded-2xl text-left border border-emerald-200 space-y-1">
+            <p class="text-[11px] font-bold text-emerald-950">Skor Self-Esteem: <span id="result-score-val" class="text-emerald-700">0</span>/100</p>
+            <p class="text-[10px] text-emerald-900/80 leading-relaxed" id="result-recommendation"></p>
+          </div>
+          <button onclick="toggleModal('modal-quiz')" class="w-full py-3 bg-gradient-to-r from-emerald-800 to-teal-700 text-white font-bold text-xs rounded-2xl shadow-md">Selesai & Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: READ ARTICLE MODAL -->
+    <div id="modal-article" class="hidden absolute inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
+      <div class="bg-forest-card w-full max-w-sm rounded-3xl p-5 shadow-2xl flex flex-col max-h-[85vh]">
+        <div class="flex justify-between items-center border-b border-emerald-100 pb-3 mb-2">
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800" id="modal-article-cat">Edukasi</span>
+          <button onclick="toggleModal('modal-article')" class="text-emerald-800 hover:text-emerald-950">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="overflow-y-auto no-scrollbar space-y-3">
+          <img id="modal-article-img" src="" alt="Artikel" class="w-full h-36 object-cover rounded-2xl border border-emerald-100 mb-2">
+          <h3 class="font-bold text-sm text-emerald-950 leading-snug" id="modal-article-title">Judul Artikel</h3>
+          <p class="text-[11px] text-emerald-900/90 leading-relaxed whitespace-pre-line" id="modal-article-content"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: BREATHING EXERCISE -->
+    <div id="modal-breathing" class="hidden absolute inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
+      <div class="bg-forest-card w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center space-y-4">
+        <div class="flex justify-between items-center border-b border-emerald-100 pb-2">
+          <h4 class="font-bold text-xs text-emerald-950">Latihan Pernapasan Akar</h4>
+          <button onclick="toggleModal('modal-breathing')" class="text-emerald-800 hover:text-emerald-950">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-800 to-teal-600 text-white border-4 border-emerald-200 flex items-center justify-center mx-auto shadow-lg animate-glow" id="breath-circle">
+          <span class="font-bold text-xs" id="breath-timer-text">Tegakkan Bahu</span>
+        </div>
+        <p class="text-[11px] text-emerald-900/80 leading-relaxed">Tegakkan tubuhmu, rasakan keheningan hutan, dan katakan: "Saya kuat dan bernilai."</p>
+        <button onclick="startBreathingExercise()" class="w-full py-2.5 bg-gradient-to-r from-emerald-800 to-teal-700 text-white font-bold text-xs rounded-xl shadow-md">Mulai Latihan</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let currentUser = null;
+    let mentalLogs = [];
+    let currentQuizIndex = 0;
+    let quizAnswers = [];
+
+    // Affirmation Generator Data
+    const affirmations = [
+      "Akar kekuatanmu ada pada penerimaan diri. Kamu tumbuh lebih kuat setiap hari.",
+      "Tantangan hari ini adalah nutrisi tanah yang mendewasakan mentalmu.",
+      "Pendapat orang lain tidak menentukan seberapa tinggi dirimu bisa tumbuh.",
+      "Kamu berhak mengambil ruang, berbicara, dan dihargai apa adanya.",
+      "Keberanian bukanlah tanpa rasa takut, melainkan melangkah meski ada rasa takut."
+    ];
+
+    // Exactly 12 Assessment Questions
+    const quizQuestions = [
+      { q: "1. Ketika diminta berbicara di depan umum, reaksi utamamu adalah:", a: ["Sangat panik & menolak", "Cemas tapi mencoba", "Siap meski sedikit gugup", "Sangat antusias & percaya diri"] },
+      { q: "2. Seberapa sering kamu meragukan kemampuanmu sendiri (Impostor Syndrome)?", a: ["Sangat sering", "Kadang-kadang", "Jarang sekali", "Tidak pernah, saya paham potensi saya"] },
+      { q: "3. Saat menerima kritik atas pekerjaanmu, apa yang kamu rasakan?", a: ["Merasa gagal total", "Tersinggung berat", "Menerima untuk perbaikan", "Menilai secara objektif tanpa baper"] },
+      { q: "4. Bagaimana caramu mengambil keputusan di tengah ketidakpastian?", a: ["Ragu-ragu hingga terlambat", "Mengikuti pilihan orang lain", "Menganalisis opsi lalu memilih", "Percaya diri memilih keputusan terbaik"] },
+      { q: "5. Seberapa berani kamu mengekspresikan pendapat yang berbeda dari mayoritas?", a: ["Sangat tidak berani", "Cenderung diam saja", "Berani jika situasi aman", "Selalu berani menyampaikan santun"] },
+      { q: "6. Saat melihat kesuksesan teman di media sosial, kamu cenderung:", a: ["Minder & merasa tertinggal", "Membandingkan diri", "Ikut senang & terinspirasi", "Fokus pada pertumbuhan sendiri"] },
+      { q: "7. Jika kamu mengalami kegagalan pada suatu proyek, apa respons mentalmu?", a: ["Menyalahkan diri sendiri", "Merasa frustrasi berat", "Mengevaluasi kesalahan", "Bangkit kembali dengan strategi baru"] },
+      { q: "8. Seberapa sering kamu berani berkata 'Tidak' pada permintaan yang memberatkanmu?", a: ["Tidak pernah berani", "Jarang berani", "Sering berani", "Selalu tegas menetapkan batasan"] },
+      { q: "9. Saat memasuki ruangan yang penuh orang baru, bagaimana sikapmu?", a: ["Menunduk & menyendiri", "Canggung & cemas", "Tersenyum ramah", "Tegak, percaya diri, & menyapa"] },
+      { q: "10. Seberapa bergantung kamu pada pujian dan validasi orang lain?", a: ["Sangat bergantung", "Cukup berpengaruh", "Hanya sebagai bonus", "Fokus pada validasi internal diri"] },
+      { q: "11. Bagaimana caramu merayakan pencapaian kecil yang kamu raih?", a: ["Diabaikan begitu saja", "Merasa itu biasa saja", "Menikmati rasa syukur", "Merayakan & mengapresiasi diri"] },
+      { q: "12. Secara keseluruhan, bagaimana kamu menilai tingkat kepercayaan dirimu saat ini?", a: ["Sangat Rendah", "Kurang Stabil", "Cukup Baik & Berkembang", "Tinggi & Sangat Tangguh"] }
+    ];
+
+    // Articles Dataset with High Quality Unsplash Images
+    const articlesData = [
+      { 
+        id: 1, 
+        title: "Menghancurkan Impostor Syndrome dari Akar", 
+        cat: "Mindset", 
+        img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80",
+        excerpt: "Merasa diri 'penipu' padahal meraih sukses? Pelajari akar psikologis dan cara melepaskannya.", 
+        content: "Impostor Syndrome adalah kondisi psikologis di mana seseorang meragukan pencapaiannya dan takut ketahuan sebagai 'penipu'.\n\nCara Mengatasi:\n1. Catat fakta & bukti objektif dari prestasimu.\n2. Pisahkan antara perasaan (feeling) dan kenyataan (fact).\n3. Berhenti membandingkan awal perjalananmu dengan babak tengah orang lain." 
+      },
+      { 
+        id: 2, 
+        title: "Bahasa Tubuh yang Membakar Keberanian", 
+        cat: "Mental", 
+        img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80",
+        excerpt: "Studi psikologi menunjukkan bahwa postur tubuh berpengaruh langsung pada ketenangan mental.", 
+        content: "Bahasa tubuh tidak hanya mencerminkan isi pikiran, tapi juga membentuk isi pikiran.\n\nTeknik Power Posing:\n- Tegakkan punggung dan tarik bahu ke belakang selama 2 menit.\n- Kontak mata yang stabil menandakan kesiapan dan rasa hormat pada diri sendiri." 
+      },
+      { 
+        id: 3, 
+        title: "Seni Berkata 'Tidak' Tanpa Bersalah", 
+        cat: "Komunikasi", 
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+        excerpt: "Menjaga batas diri (boundaries) adalah bentuk harga diri tertinggi yang sering diabaikan.", 
+        content: "People pleasing muncul dari ketakutan akan penolakan. Padahal, berkata 'Ya' pada orang lain sering kali berarti berkata 'Tidak' pada kesejahteraan dirimu sendiri.\n\nFormula Bicara:\n'Terima kasih atas tawarannya, namun jadwal saya tidak memungkinkan saat ini.'" 
+      },
+      { 
+        id: 4, 
+        title: "Mengubah Suara Negatif Menjadi Motivasi", 
+        cat: "Mindset", 
+        img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80",
+        excerpt: "Ubah dialog mental skeptis menjadi dorongan pertumbuhan diri yang positif.", 
+        content: "Inner Critic sering kali mengucapkan kalimat kejam yang tidak akan pernah kita katakan pada sahabat kita.\n\nUbah Dialog Mental:\n- Dari: 'Saya pasti gagal.'\n- Menjadi: 'Ini baru pertama kali, wajar jika saya belajar.'" 
+      }
+    ];
+
+    // Auth Functionality
+    function handleAuth(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value;
+      const email = document.getElementById('input-email').value;
+      currentUser = { name, email };
+
+      document.getElementById('home-name').innerText = name;
+      document.getElementById('profile-name').innerText = name;
+      document.getElementById('profile-email').innerText = email;
+      const initial = name.charAt(0).toUpperCase();
+      document.getElementById('header-avatar').innerText = initial;
+      document.getElementById('profile-avatar-lg').innerText = initial;
+
+      renderArticles();
+      document.getElementById('view-login').classList.add('hidden');
+      switchTab('tab-dashboard');
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      document.querySelectorAll('.tab-view').forEach(t => t.classList.add('hidden'));
+      document.getElementById('view-login').classList.remove('hidden');
+    }
+
+    // Switch Navigation Tabs
+    function switchTab(tabId) {
+      if (!currentUser) return;
+      document.querySelectorAll('.tab-view').forEach(tab => tab.classList.add('hidden'));
+      const activeTab = document.getElementById(tabId);
+      if (activeTab) activeTab.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-emerald-400');
+        btn.classList.add('text-emerald-600/70');
+      });
+      const navBtn = document.getElementById('nav-' + tabId);
+      if (navBtn) {
+        navBtn.classList.remove('text-emerald-600/70');
+        navBtn.classList.add('text-emerald-400');
+      }
+    }
+
+    // Affirmation Generator
+    function generateAffirmation() {
+      const idx = Math.floor(Math.random() * affirmations.length);
+      document.getElementById('affirmation-text').innerText = `"${affirmations[idx]}"`;
+    }
+
+    // Small Wins Log
+    function addMentalLog() {
+      const input = document.getElementById('log-input');
+      const val = input.value.trim();
+      if (!val) return;
+      mentalLogs.unshift({ text: val, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
+      input.value = '';
+      renderMentalLogs();
+    }
+
+    function renderMentalLogs() {
+      const container = document.getElementById('log-list');
+      container.innerHTML = '';
+      document.getElementById('log-count').innerText = `${mentalLogs.length} Catatan`;
+      document.getElementById('profile-log-count').innerText = `${mentalLogs.length} Entri`;
+
+      mentalLogs.forEach(log => {
+        const item = document.createElement('div');
+        item.className = "p-2.5 bg-emerald-50/70 border border-emerald-100 rounded-xl text-xs space-y-0.5 animate-fade-in";
+        item.innerHTML = `<p class="text-emerald-950 font-medium">${log.text}</p><span class="text-[9px] text-emerald-700/70 font-semibold">${log.time}</span>`;
+        container.appendChild(item);
+      });
+    }
+
+    // Render Articles with Images
+    function renderArticles() {
+      const container = document.getElementById('articles-list');
+      const search = document.getElementById('article-search')?.value.toLowerCase() || '';
+      container.innerHTML = '';
+
+      const filtered = articlesData.filter(a => a.title.toLowerCase().includes(search) || a.excerpt.toLowerCase().includes(search));
+
+      filtered.forEach(art => {
+        const card = document.createElement('div');
+        card.className = "bg-forest-card rounded-3xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-md transition cursor-pointer space-y-2 p-3.5";
+        card.onclick = () => openArticleModal(art);
+        card.innerHTML = `
+          <img src="${art.img}" alt="${art.title}" class="w-full h-32 object-cover rounded-2xl border border-emerald-100/60">
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">${art.cat}</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-700"></i>
+            </div>
+            <h4 class="font-bold text-xs text-emerald-950 leading-snug">${art.title}</h4>
+            <p class="text-[11px] text-emerald-900/80 leading-relaxed">${art.excerpt}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function openArticleModal(art) {
+      document.getElementById('modal-article-cat').innerText = art.cat;
+      document.getElementById('modal-article-img').src = art.img;
+      document.getElementById('modal-article-title').innerText = art.title;
+      document.getElementById('modal-article-content').innerText = art.content;
+      toggleModal('modal-article');
+    }
+
+    // 12 Questions Quiz Engine
+    function startFullQuiz() {
+      currentQuizIndex = 0;
+      quizAnswers = [];
+      document.getElementById('quiz-content-area').classList.remove('hidden');
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      renderQuizQuestion();
+      toggleModal('modal-quiz');
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuizIndex];
+      document.getElementById('quiz-progress-text').innerText = `Pertanyaan ${currentQuizIndex + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quiz-question-text').innerText = q.q;
+
+      const optsContainer = document.getElementById('quiz-options-container');
+      optsContainer.innerHTML = '';
+
+      q.a.forEach((optText, index) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-3 rounded-2xl border border-emerald-200 text-xs font-medium hover:bg-emerald-100/60 transition text-emerald-950";
+        btn.innerText = optText;
+        btn.onclick = () => selectQuizOption(index);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(scoreIndex) {
+      quizAnswers.push(scoreIndex + 1);
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quiz-content-area').classList.add('hidden');
+      document.getElementById('quiz-result-area').classList.remove('hidden');
+
+      const totalScoreSum = quizAnswers.reduce((a, b) => a + b, 0);
+      const normalizedScore = Math.round(((totalScoreSum - 12) / 36) * 100);
+
+      document.getElementById('result-score-val').innerText = normalizedScore;
+      document.getElementById('stat-score').innerText = `${normalizedScore}/100`;
+
+      let title = "";
+      let desc = "";
+      let rec = "";
+
+      if (normalizedScore >= 75) {
+        title = "Pohon Rindang (Tangguh & Mindful)";
+        desc = "Kamu memiliki pondasi percaya diri yang kuat dan stabil bak pohon besar berakar dalam.";
+        rec = "Rekomendasi: Jadilah mentor kesadaran diri bagi rekan-rekan di sekitarmu.";
+        document.getElementById('stat-level').innerText = "Tangguh & Stabil";
+      } else if (normalizedScore >= 50) {
+        title = "Tunas Berkembang";
+        desc = "Rasa percaya dirimu sedang tumbuh pesat, namun terkadang masih terpengaruh angin keraguan.";
+        rec = "Rekomendasi: Rutin catat keberhasilan kecilmu di Jurnal Keberhasilan.";
+        document.getElementById('stat-level').innerText = "Tunas Berkembang";
+      } else {
+        title = "Benih Kesadaran";
+        desc = "Tingkat percaya dirimu membutuhkan pupuk keberanian dan dorongan positif yang konsisten.";
+        rec = "Rekomendasi: Mulai dengan rutinitas Afirmasi Akar Diri setiap pagi.";
+        document.getElementById('stat-level').innerText = "Butuh Dorongan";
+      }
+
+      document.getElementById('result-title').innerText = title;
+      document.getElementById('result-desc').innerText = desc;
+      document.getElementById('result-recommendation').innerText = rec;
+      document.getElementById('profile-quiz-status').innerText = `Selesai (${normalizedScore}/100)`;
+    }
+
+    // Breathing Timer Exercise
+    function startBreathingExercise() {
+      const circle = document.getElementById('breath-circle');
+      const text = document.getElementById('breath-timer-text');
+      let step = 0;
+      
+      text.innerText = "Tegakkan Bahu";
+
+      const interval = setInterval(() => {
+        step++;
+        if (step === 1) {
+          text.innerText = "Tarik Napas Dalam";
+        } else if (step === 2) {
+          text.innerText = "Hembuskan Perlahan";
+        } else if (step === 3) {
+          text.innerText = "Kamu Siap!";
+          clearInterval(interval);
+        }
+      }, 2000);
+    }
+
+    function toggleModal(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
